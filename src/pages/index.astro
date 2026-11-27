@@ -1,0 +1,752 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const DASHBOARD_URL = 'https://my.kitakasir.com';
+const LOGIN_URL = `${DASHBOARD_URL}/login`;
+const REGISTER_URL = `${DASHBOARD_URL}/register`;
+const APK_DOWNLOAD_URL = 'https://kitakasir.com/api/app/download';
+
+const highlights = [
+  {
+    title: 'Tetap Jalan Saat Offline',
+    desc: 'Transaksi tetap tercatat tanpa internet dan sinkron otomatis saat online.',
+  },
+  {
+    title: 'Multi-Cabang Terpusat',
+    desc: 'Pantau omzet, stok, dan kinerja staf seluruh outlet dari satu dashboard.',
+  },
+  {
+    title: 'QR Self-Service & Meja',
+    desc: 'Pelanggan pesan langsung dari meja, pesanan masuk otomatis ke kasir.',
+  },
+  {
+    title: 'Update APK Otomatis',
+    desc: 'Aplikasi kasir Android ringan dengan pembaruan langsung di dalam aplikasi.',
+  },
+];
+
+const features = [
+  {
+    title: 'Kasir Cepat & Manajemen Shift',
+    desc: 'Transaksi cepat ramah layar sentuh, buka/tutup shift kasir, dan rekonsiliasi laci kas harian yang transparan.',
+  },
+  {
+    title: 'Inventaris & Quick Inventory',
+    desc: 'Kelola produk, kategori, dan pembaruan stok secara massal maupun cepat agar stok selalu terkontrol.',
+  },
+  {
+    title: 'Manajemen Meja & Self-Service',
+    desc: 'Atur status meja dan sediakan menu digital QR yang terhubung langsung ke layar Live Orders.',
+  },
+  {
+    title: 'Pelanggan, Loyalitas & Voucher',
+    desc: 'Catat profil pelanggan, program poin loyalitas, kode voucher promo, hingga pencatatan piutang/kasbon.',
+  },
+  {
+    title: 'Kontrol Multi-Outlet & Staf',
+    desc: 'Kelola banyak cabang dalam satu akun owner, atur hak akses staf, dan pantau log aktivitas operasional.',
+  },
+  {
+    title: 'Laporan Penjualan & Pajak',
+    desc: 'Ringkasan omzet harian hingga bulanan, riwayat transaksi lengkap, dan laporan pajak siap pakai.',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Daftar Akun Gratis',
+    desc: 'Buat akun pemilik usaha di my.kitakasir.com dan lengkapi profil outlet pertama Anda.',
+  },
+  {
+    num: '02',
+    title: 'Atur Produk & Staf',
+    desc: 'Masukkan daftar menu atau barang lewat Dashboard Web atau fitur Quick Inventory.',
+  },
+  {
+    num: '03',
+    title: 'Mulai Transaksi',
+    desc: 'Login di Aplikasi Kasir Android dan terima transaksi secara real-time maupun offline.',
+  },
+];
+
+const defaultPlans = [
+  {
+    code: 'FREE_TRIAL',
+    name: 'Free Trial',
+    description: 'Masa percobaan 30 hari untuk 1 outlet toko kasir.',
+    monthlyPrice: 0,
+    yearlyPrice: 0,
+    maxTenants: 1,
+    features: [
+      '1 Outlet Toko Aktif',
+      'Aplikasi POS Kasir Lengkap',
+      'Katalog Produk & Stok Dasar',
+      'Masa Percobaan 30 Hari',
+    ],
+    isPopular: false,
+  },
+  {
+    code: 'STARTER',
+    name: 'Paket Starter',
+    description: 'Solusi kasir lengkap untuk bisnis 1 cabang / UMKM.',
+    monthlyPrice: 99000,
+    yearlyPrice: 990000,
+    maxTenants: 1,
+    features: [
+      '1 Outlet Toko Aktif',
+      'Offline-First Sync Engine',
+      'Laporan Penjualan & Laba Kotor',
+      'Multi-Staff (Kasir & Manajer)',
+      'Dukungan Printer Thermal & Struk',
+    ],
+    isPopular: false,
+  },
+  {
+    code: 'PRO',
+    name: 'Paket Pro Chain',
+    description: 'Untuk bisnis berkembang dengan hingga 3 cabang outlet.',
+    monthlyPrice: 199000,
+    yearlyPrice: 1990000,
+    maxTenants: 3,
+    features: [
+      'Hingga 3 Outlet Toko Aktif',
+      'Blind Close & Shift Audit Kasir',
+      'Integrasi QRIS Dinamis & MDR',
+      'Pengaturan Pajak PB1 & Biaya Layanan',
+      'Hak Akses Staf Kustom (ACL)',
+      'Prioritas Support CS 24/7',
+    ],
+    isPopular: true,
+  },
+  {
+    code: 'ENTERPRISE',
+    name: 'Paket Enterprise',
+    description: 'Kapasitas besar untuk jaringan franchise hingga 10+ cabang.',
+    monthlyPrice: 399000,
+    yearlyPrice: 3990000,
+    maxTenants: 10,
+    features: [
+      'Hingga 10+ Outlet Toko Aktif',
+      'Semua Fitur Paket Pro',
+      'Manajemen Multi-Outlet Terpusat',
+      'Dashboard Analitik Konsolidasi',
+      'Custom API Integration',
+      'Dedicated Account Manager',
+    ],
+    isPopular: false,
+  },
+];
+
+const formatIdr = (val: number) =>
+  val === 0 ? 'Gratis' : `Rp ${val.toLocaleString('id-ID')}`;
+
+const faqs = [
+  {
+    q: 'Apakah Kitakasir tetap bisa dipakai jika internet mati?',
+    a: 'Ya. Aplikasi Kasir Android Kitakasir dirancang offline-first. Semua transaksi tetap tersimpan aman di perangkat dan otomatis disinkronkan ke cloud begitu koneksi internet kembali.',
+  },
+  {
+    q: 'Bagaimana cara mengunduh dan memperbarui aplikasi Android?',
+    a: 'Anda dapat mengunduh file APK resmi langsung dari halaman ini. Untuk pembaruan berikutnya, aplikasi akan memberi notifikasi dan memperbarui diri langsung dari dalam aplikasi.',
+  },
+  {
+    q: 'Apakah bisa mengelola lebih dari satu cabang?',
+    a: 'Bisa. Melalui dashboard my.kitakasir.com, pemilik usaha dapat menambahkan beberapa outlet, mengatur staf per cabang, dan memantau ringkasan seluruh cabang dalam satu layar.',
+  },
+  {
+    q: 'Apakah cocok untuk F&B sekaligus retail?',
+    a: 'Ya. Untuk F&B tersedia manajemen meja, QR self-service, dan Live Orders. Untuk retail tersedia Quick Inventory, pencatatan piutang/kasbon, dan transaksi cepat.',
+  },
+  {
+    q: 'Di mana saya mengakses dashboard pemilik usaha?',
+    a: 'Dashboard web dapat diakses kapan saja melalui browser desktop maupun HP di alamat my.kitakasir.com.',
+  },
+];
+---
+
+<Layout>
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <a href="/" class="flex items-center gap-2 focus:outline-none">
+        <img src="/kitakasir-primary.png" alt="Kitakasir" class="h-6 w-auto" />
+      </a>
+
+      <nav class="hidden items-center gap-6 text-xs font-medium text-neutral-600 md:flex">
+        <a href="#fitur" class="transition-colors hover:text-neutral-900">Fitur</a>
+        <a href="#ekosistem" class="transition-colors hover:text-neutral-900">Ekosistem</a>
+        <a href="#harga" class="transition-colors hover:text-neutral-900">Harga</a>
+        <a href="#faq" class="transition-colors hover:text-neutral-900">FAQ</a>
+      </nav>
+
+      <div class="hidden items-center gap-2 md:flex">
+        <a
+          href={LOGIN_URL}
+          class="rounded-md px-3 py-1.5 text-xs font-medium text-neutral-700 transition-colors hover:bg-neutral-100 hover:text-neutral-900"
+        >
+          Masuk
+        </a>
+        <a
+          href={REGISTER_URL}
+          class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-indigo-700"
+        >
+          Mulai Gratis
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        aria-label="Buka menu"
+        class="inline-flex items-center justify-center rounded-md border border-neutral-200 p-1.5 text-neutral-700 hover:bg-neutral-50 md:hidden"
+      >
+        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden border-t border-neutral-200 bg-white px-4 py-3 md:hidden">
+      <div class="flex flex-col gap-2 text-xs font-medium text-neutral-700">
+        <a href="#fitur" class="mobile-nav-link py-1.5 hover:text-neutral-900">Fitur</a>
+        <a href="#ekosistem" class="mobile-nav-link py-1.5 hover:text-neutral-900">Ekosistem</a>
+        <a href="#harga" class="mobile-nav-link py-1.5 hover:text-neutral-900">Harga</a>
+        <a href="#faq" class="mobile-nav-link py-1.5 hover:text-neutral-900">FAQ</a>
+        <div class="mt-2 flex gap-2 border-t border-neutral-100 pt-3">
+          <a
+            href={LOGIN_URL}
+            class="flex-1 rounded-md border border-neutral-200 py-2 text-center text-xs font-medium text-neutral-700"
+          >
+            Masuk
+          </a>
+          <a
+            href={REGISTER_URL}
+            class="flex-1 rounded-md bg-indigo-600 py-2 text-center text-xs font-medium text-white hover:bg-indigo-700"
+          >
+            Mulai Gratis
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="border-b border-neutral-100 bg-white py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <h1 class="text-3xl font-bold leading-[1.15] tracking-[-0.03em] text-neutral-900 sm:text-4xl">
+            Kelola Kasir &amp; Banyak Cabang dalam Satu Sistem Sederhana.
+          </h1>
+
+          <p class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-neutral-600">
+            Kitakasir menggabungkan aplikasi kasir Android offline-first dengan dashboard pemilik usaha secara real-time. Ringan, cepat, dan siap dipakai dalam hitungan menit.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={REGISTER_URL}
+              class="inline-flex items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
+            >
+              Daftar Gratis
+            </a>
+            <a
+              href={APK_DOWNLOAD_URL}
+              class="inline-flex items-center justify-center gap-1.5 rounded-md border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-50"
+            >
+              <span>Unduh Aplikasi Android</span>
+              <span id="apk-version-badge" class="rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] font-medium text-neutral-600">
+                APK
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Clean Minimalist Product Preview (Dashboard + Android POS) -->
+        <div class="mx-auto mt-10 max-w-4xl rounded-xl border border-neutral-200 bg-neutral-50/70 p-2 sm:p-3">
+          <div class="grid gap-3 md:grid-cols-3">
+            <!-- Web Dashboard Mockup -->
+            <div class="rounded-lg border border-neutral-200 bg-white p-4 md:col-span-2">
+              <div class="flex items-center justify-between border-b border-neutral-100 pb-2.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="h-2 w-2 rounded-full bg-neutral-300"></span>
+                  <span class="h-2 w-2 rounded-full bg-neutral-300"></span>
+                  <span class="h-2 w-2 rounded-full bg-neutral-300"></span>
+                  <span class="ml-2 text-[11px] font-medium text-neutral-400">my.kitakasir.com</span>
+                </div>
+                <span class="rounded bg-neutral-100 px-2 py-0.5 text-[10px] font-medium text-neutral-600">
+                  3 Outlet Aktif
+                </span>
+              </div>
+
+              <div class="mt-3.5 grid grid-cols-3 gap-2.5">
+                <div class="rounded-md border border-neutral-100 bg-neutral-50/60 p-2.5">
+                  <p class="text-[10px] font-medium text-neutral-500">Omzet Hari Ini</p>
+                  <p class="mt-1 text-sm font-bold tracking-tight text-neutral-900">Rp 4.820.000</p>
+                </div>
+                <div class="rounded-md border border-neutral-100 bg-neutral-50/60 p-2.5">
+                  <p class="text-[10px] font-medium text-neutral-500">Transaksi</p>
+                  <p class="mt-1 text-sm font-bold tracking-tight text-neutral-900">128 Order</p>
+                </div>
+                <div class="rounded-md border border-neutral-100 bg-neutral-50/60 p-2.5">
+                  <p class="text-[10px] font-medium text-neutral-500">Shift Aktif</p>
+                  <p class="mt-1 text-sm font-bold tracking-tight text-neutral-900">3 Kasir</p>
+                </div>
+              </div>
+
+              <div class="mt-3 rounded-md border border-neutral-100 p-2.5">
+                <div class="flex items-center justify-between text-[11px] font-medium text-neutral-500">
+                  <span>Transaksi Terbaru</span>
+                  <span>Sinkron Real-time</span>
+                </div>
+                <div class="mt-2 space-y-1.5 text-xs">
+                  <div class="flex items-center justify-between border-t border-neutral-100 pt-1.5">
+                    <span class="font-medium text-neutral-800">#INV-1042 · Meja 04 (QR)</span>
+                    <span class="font-semibold text-neutral-900">Rp 86.000</span>
+                  </div>
+                  <div class="flex items-center justify-between border-t border-neutral-100 pt-1.5">
+                    <span class="font-medium text-neutral-800">#INV-1041 · Takeaway</span>
+                    <span class="font-semibold text-neutral-900">Rp 42.000</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Android POS Mockup -->
+            <div class="flex flex-col justify-between rounded-lg border border-neutral-200 bg-white p-4">
+              <div>
+                <div class="flex items-center justify-between border-b border-neutral-100 pb-2.5">
+                  <span class="text-[11px] font-semibold text-neutral-800">Kasir Android</span>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-medium text-emerald-700">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    Offline Ready
+                  </span>
+                </div>
+                <div class="mt-3 space-y-2 text-xs">
+                  <div class="flex items-center justify-between rounded border border-neutral-100 px-2.5 py-1.5">
+                    <span class="text-neutral-700">Kopi Susu Aren × 2</span>
+                    <span class="font-medium text-neutral-900">44.000</span>
+                  </div>
+                  <div class="flex items-center justify-between rounded border border-neutral-100 px-2.5 py-1.5">
+                    <span class="text-neutral-700">Croissant Butter × 1</span>
+                    <span class="font-medium text-neutral-900">28.000</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-4 border-t border-neutral-100 pt-3">
+                <div class="flex items-center justify-between text-xs font-semibold text-neutral-900">
+                  <span>Total</span>
+                  <span>Rp 72.000</span>
+                </div>
+                <div class="mt-2 rounded-md bg-indigo-600 py-1.5 text-center text-[11px] font-semibold text-white">
+                  Bayar &amp; Cetak Struk
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights Strip -->
+    <section class="border-b border-neutral-100 bg-neutral-50/50 py-8">
+      <div class="mx-auto grid max-w-5xl gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        {highlights.map((item) => (
+          <div>
+            <h2 class="text-xs font-semibold text-neutral-900">{item.title}</h2>
+            <p class="mt-1 text-xs leading-relaxed text-neutral-600">{item.desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section id="fitur" class="border-b border-neutral-100 py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-xl">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Fitur Utama</p>
+          <h2 class="mt-1 text-xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-2xl">
+            Semua yang dibutuhkan kasir dan pemilik usaha.
+          </h2>
+          <p class="mt-1.5 text-sm text-neutral-600">
+            Dirancang ringkas tanpa menu rumit agar tim kasir langsung mahir sejak hari pertama.
+          </p>
+        </div>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((f) => (
+            <div class="rounded-lg border border-neutral-200 bg-white p-4 transition-colors hover:border-neutral-300">
+              <h3 class="text-sm font-semibold text-neutral-900">{f.title}</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Ecosystem Section -->
+    <section id="ekosistem" class="border-b border-neutral-100 bg-neutral-50/50 py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-xl">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Ekosistem Terintegrasi</p>
+          <h2 class="mt-1 text-xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-2xl">
+            Satu data, dua platform yang saling sinkron.
+          </h2>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-2">
+          <div class="flex flex-col justify-between rounded-lg border border-neutral-200 bg-white p-5">
+            <div>
+              <span class="inline-block rounded bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-700">
+                Untuk Kasir di Outlet
+              </span>
+              <h3 class="mt-3 text-base font-bold tracking-tight text-neutral-900">Aplikasi Kasir Android</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600">
+                Ringan di tablet maupun HP Android. Mendukung transaksi offline, cetak struk thermal Bluetooth, manajemen shift, dan pembaruan otomatis langsung di aplikasi.
+              </p>
+            </div>
+            <div class="mt-5">
+              <a
+                href={APK_DOWNLOAD_URL}
+                class="inline-flex items-center gap-1.5 rounded-md bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
+              >
+                Unduh APK Terbaru
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-lg border border-neutral-200 bg-white p-5">
+            <div>
+              <span class="inline-block rounded bg-neutral-100 px-2 py-0.5 text-[11px] font-medium text-neutral-700">
+                Untuk Pemilik &amp; Manajer
+              </span>
+              <h3 class="mt-3 text-base font-bold tracking-tight text-neutral-900">Web Dashboard (my.kitakasir.com)</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-neutral-600">
+                Pantau Live Orders, omzet harian, stok produk, hak akses staf, voucher promo, hingga laporan pajak dari semua cabang langsung melalui browser.
+              </p>
+            </div>
+            <div class="mt-5">
+              <a
+                href={LOGIN_URL}
+                class="inline-flex items-center gap-1.5 rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-50"
+              >
+                Buka Dashboard
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Steps -->
+    <section class="border-b border-neutral-100 py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="max-w-xl">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Cara Mulai</p>
+          <h2 class="mt-1 text-xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-2xl">
+            Siap bertransaksi dalam 3 langkah singkat.
+          </h2>
+        </div>
+
+        <div class="mt-8 grid gap-4 md:grid-cols-3">
+          {steps.map((s) => (
+            <div class="rounded-lg border border-neutral-200 bg-white p-4">
+              <span class="font-mono text-xs font-bold text-indigo-600">{s.num}</span>
+              <h3 class="mt-2 text-sm font-semibold text-neutral-900">{s.title}</h3>
+              <p class="mt-1 text-xs leading-relaxed text-neutral-600">{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="harga" class="border-b border-neutral-100 bg-neutral-50/50 py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div class="max-w-xl">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Harga Transparan</p>
+            <h2 class="mt-1 text-xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-2xl">
+              Mulai gratis, tingkatkan sesuai pertumbuhan bisnis.
+            </h2>
+          </div>
+
+          <!-- Billing Period Toggle -->
+          <div class="inline-flex items-center self-start rounded-lg border border-neutral-200 bg-neutral-100/80 p-1 text-xs">
+            <button
+              type="button"
+              id="billing-monthly"
+              class="cursor-pointer rounded-md bg-indigo-600 px-3 py-1.5 font-semibold text-white transition-colors"
+            >
+              Bulanan
+            </button>
+            <button
+              type="button"
+              id="billing-yearly"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1.5 font-medium text-neutral-600 transition-colors hover:text-neutral-900"
+            >
+              <span>Tahunan</span>
+              <span
+                id="yearly-badge"
+                class="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-700 transition-colors"
+              >
+                Hemat 2 bln
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div id="pricing-grid" class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {defaultPlans.map((p) => (
+            <div
+              class={`flex flex-col justify-between rounded-lg border bg-white p-4 ${
+                p.isPopular ? 'border-indigo-600' : 'border-neutral-200'
+              }`}
+            >
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="text-sm font-bold text-neutral-900">{p.name}</h3>
+                  {p.isPopular && (
+                    <span class="rounded bg-indigo-600 px-2 py-0.5 text-[10px] font-medium text-white">
+                      Populer
+                    </span>
+                  )}
+                </div>
+                <div class="mt-2.5 flex items-baseline gap-1">
+                  <span
+                    class="pricing-amount text-xl font-bold tracking-tight text-neutral-900"
+                    data-monthly={p.monthlyPrice}
+                    data-yearly={p.yearlyPrice}
+                  >
+                    {formatIdr(p.monthlyPrice)}
+                  </span>
+                  <span class="pricing-period text-[11px] text-neutral-500">
+                    {p.monthlyPrice === 0 ? '30 hari' : '/ bulan'}
+                  </span>
+                </div>
+                <p class="mt-1.5 text-xs leading-relaxed text-neutral-600">{p.description}</p>
+
+                <ul class="mt-3.5 space-y-1.5 border-t border-neutral-100 pt-3.5 text-xs text-neutral-700">
+                  {p.features.map((it) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-0.5 text-indigo-600">✓</span>
+                      <span>{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <a
+                href={REGISTER_URL}
+                class={`mt-5 block rounded-md py-2 text-center text-xs font-semibold transition-colors ${
+                  p.isPopular
+                    ? 'bg-indigo-600 text-white hover:bg-indigo-700'
+                    : 'border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50'
+                }`}
+              >
+                {p.monthlyPrice === 0 ? 'Mulai Gratis' : 'Pilih Paket'}
+              </a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-b border-neutral-100 py-12 sm:py-16">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <div class="text-center">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">FAQ</p>
+          <h2 class="mt-1 text-xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-2xl">
+            Pertanyaan yang sering diajukan
+          </h2>
+        </div>
+
+        <div class="mt-7 divide-y divide-neutral-200 rounded-lg border border-neutral-200 bg-white">
+          {faqs.map((item) => (
+            <details class="group px-4 py-3.5">
+              <summary class="flex cursor-pointer items-center justify-between gap-4 text-xs font-semibold text-neutral-900 sm:text-sm">
+                <span>{item.q}</span>
+                <svg
+                  class="faq-chevron h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-150"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </summary>
+              <p class="mt-2 pr-6 text-xs leading-relaxed text-neutral-600">{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-12 sm:py-16">
+      <div class="mx-auto max-w-5xl px-4 sm:px-6">
+        <div class="rounded-xl border border-neutral-200 bg-neutral-50 px-6 py-10 text-center">
+          <h2 class="text-xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-2xl">
+            Siap merapikan operasional usaha Anda?
+          </h2>
+          <p class="mx-auto mt-2 max-w-md text-xs leading-relaxed text-neutral-600 sm:text-sm">
+            Buat akun gratis di Kitakasir sekarang dan rasakan kemudahan kasir Android yang terhubung langsung ke dashboard cloud.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href={REGISTER_URL}
+              class="rounded-md bg-indigo-600 px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-indigo-700"
+            >
+              Buat Akun Sekarang
+            </a>
+            <a
+              href={APK_DOWNLOAD_URL}
+              class="rounded-md border border-neutral-300 bg-white px-4 py-2 text-xs font-semibold text-neutral-800 transition-colors hover:bg-neutral-50"
+            >
+              Unduh APK Android
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-neutral-200 bg-white py-8">
+    <div class="mx-auto flex max-w-5xl flex-col justify-between gap-6 px-4 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <img src="/kitakasir-primary.png" alt="Kitakasir" class="h-5 w-auto" />
+        <p class="mt-2 text-xs text-neutral-500">
+          Sistem kasir Android offline-first &amp; dashboard bisnis multi-outlet.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-5 text-xs text-neutral-600">
+        <a href="#fitur" class="hover:text-neutral-900">Fitur</a>
+        <a href="#harga" class="hover:text-neutral-900">Harga</a>
+        <a href={LOGIN_URL} class="hover:text-neutral-900">Dashboard</a>
+        <a href={APK_DOWNLOAD_URL} class="hover:text-neutral-900">Unduh APK</a>
+        <a href="mailto:support@kitakasir.com" class="hover:text-neutral-900">support@kitakasir.com</a>
+      </div>
+    </div>
+    <div class="mx-auto mt-6 max-w-5xl border-t border-neutral-100 px-4 pt-4 text-[11px] text-neutral-400 sm:px-6">
+      &copy; {new Date().getFullYear()} Kitakasir. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Lightweight vanilla script: mobile menu + dynamic APK version + live pricing tiers -->
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu?.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+    });
+
+    fetch('https://kitakasir.com/api/app/version')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        const version = data?.version || data?.data?.version;
+        const badge = document.getElementById('apk-version-badge');
+        if (version && badge) {
+          badge.textContent = `v${version}`;
+        }
+      })
+      .catch(() => {});
+
+    let billingCycle: 'monthly' | 'yearly' = 'monthly';
+    const btnMonthly = document.getElementById('billing-monthly');
+    const btnYearly = document.getElementById('billing-yearly');
+    const yearlyBadge = document.getElementById('yearly-badge');
+
+    const formatIdr = (val: number) =>
+      val === 0 ? 'Gratis' : `Rp ${Number(val).toLocaleString('id-ID')}`;
+
+    const applyBillingCycle = () => {
+      document.querySelectorAll<HTMLElement>('.pricing-amount').forEach((el) => {
+        const amount = Number(billingCycle === 'monthly' ? el.dataset.monthly : el.dataset.yearly);
+        el.textContent = formatIdr(amount);
+        const periodEl = el.nextElementSibling;
+        if (periodEl) {
+          periodEl.textContent = amount === 0 ? '30 hari' : billingCycle === 'monthly' ? '/ bulan' : '/ tahun';
+        }
+      });
+
+      if (billingCycle === 'monthly') {
+        btnMonthly?.classList.add('bg-indigo-600', 'text-white', 'font-semibold');
+        btnMonthly?.classList.remove('text-neutral-600', 'font-medium', 'hover:text-neutral-900');
+        btnYearly?.classList.remove('bg-indigo-600', 'text-white', 'font-semibold');
+        btnYearly?.classList.add('text-neutral-600', 'font-medium', 'hover:text-neutral-900');
+        yearlyBadge?.classList.add('bg-indigo-100', 'text-indigo-700');
+        yearlyBadge?.classList.remove('bg-white/20', 'text-white');
+      } else {
+        btnYearly?.classList.add('bg-indigo-600', 'text-white', 'font-semibold');
+        btnYearly?.classList.remove('text-neutral-600', 'font-medium', 'hover:text-neutral-900');
+        btnMonthly?.classList.remove('bg-indigo-600', 'text-white', 'font-semibold');
+        btnMonthly?.classList.add('text-neutral-600', 'font-medium', 'hover:text-neutral-900');
+        yearlyBadge?.classList.remove('bg-indigo-100', 'text-indigo-700');
+        yearlyBadge?.classList.add('bg-white/20', 'text-white');
+      }
+    };
+
+    btnMonthly?.addEventListener('click', () => {
+      billingCycle = 'monthly';
+      applyBillingCycle();
+    });
+    btnYearly?.addEventListener('click', () => {
+      billingCycle = 'yearly';
+      applyBillingCycle();
+    });
+
+    // Hydrate real pricing tiers from production API when available
+    fetch('https://kitakasir.com/api/public/tiers')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        const tiers = json?.data;
+        const grid = document.getElementById('pricing-grid');
+        if (!Array.isArray(tiers) || tiers.length === 0 || !grid) return;
+
+        grid.innerHTML = tiers
+          .map((p: any) => {
+            const feats = Array.isArray(p.features)
+              ? p.features
+              : typeof p.features === 'string'
+                ? JSON.parse(p.features || '[]')
+                : [];
+            const monthly = Number(p.monthlyPrice || 0);
+            const yearly = Number(p.yearlyPrice || 0);
+            const activePrice = billingCycle === 'monthly' ? monthly : yearly;
+            const periodText = activePrice === 0 ? '30 hari' : billingCycle === 'monthly' ? '/ bulan' : '/ tahun';
+
+            return `
+              <div class="flex flex-col justify-between rounded-lg border bg-white p-4 ${p.isPopular ? 'border-indigo-600' : 'border-neutral-200'}">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-bold text-neutral-900">${p.name}</h3>
+                    ${p.isPopular ? '<span class="rounded bg-indigo-600 px-2 py-0.5 text-[10px] font-medium text-white">Populer</span>' : ''}
+                  </div>
+                  <div class="mt-2.5 flex items-baseline gap-1">
+                    <span class="pricing-amount text-xl font-bold tracking-tight text-neutral-900" data-monthly="${monthly}" data-yearly="${yearly}">${formatIdr(activePrice)}</span>
+                    <span class="pricing-period text-[11px] text-neutral-500">${periodText}</span>
+                  </div>
+                  <p class="mt-1.5 text-xs leading-relaxed text-neutral-600">${p.description || ''}</p>
+                  <ul class="mt-3.5 space-y-1.5 border-t border-neutral-100 pt-3.5 text-xs text-neutral-700">
+                    ${feats.map((it: string) => `<li class="flex items-start gap-2"><span class="mt-0.5 text-indigo-600">✓</span><span>${it}</span></li>`).join('')}
+                  </ul>
+                </div>
+                <a href="https://my.kitakasir.com/register" class="mt-5 block rounded-md py-2 text-center text-xs font-semibold transition-colors ${p.isPopular ? 'bg-indigo-600 text-white hover:bg-indigo-700' : 'border border-neutral-300 bg-white text-neutral-800 hover:bg-neutral-50'}">
+                  ${monthly === 0 ? 'Mulai Gratis' : 'Pilih Paket'}
+                </a>
+              </div>`;
+          })
+          .join('');
+      })
+      .catch(() => {});
+  </script>
+</Layout>
