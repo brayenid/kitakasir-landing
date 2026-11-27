@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const LOGIN_URL = 'https://my.kitakasir.com/login';
+const REGISTER_URL = 'https://my.kitakasir.com/register';
+const APK_DOWNLOAD_URL = 'https://kitakasir.com/api/app/download';
+---
+
+<Layout
+  title="Syarat & Ketentuan - Kitakasir"
+  description="Syarat dan ketentuan penggunaan layanan sistem kasir Android dan dashboard cloud Kitakasir."
+>
+  <header class="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <a href="/" class="flex items-center gap-2 focus:outline-none">
+        <img src="/kitakasir-primary.png" alt="Kitakasir" class="h-6 w-auto" />
+      </a>
+      <nav class="hidden items-center gap-6 text-xs font-medium text-neutral-600 md:flex">
+        <a href="/#fitur" class="transition-colors hover:text-neutral-900">Fitur</a>
+        <a href="/#harga" class="transition-colors hover:text-neutral-900">Harga</a>
+        <a href="/panduan" class="transition-colors hover:text-neutral-900">Panduan</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href={LOGIN_URL} class="rounded-md px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-100">
+          Masuk
+        </a>
+        <a href={REGISTER_URL} class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700">
+          Mulai Gratis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-10 sm:py-14">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="border-b border-neutral-200 pb-6">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Legal</p>
+        <h1 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl">
+          Syarat &amp; Ketentuan
+        </h1>
+        <p class="mt-1.5 text-xs text-neutral-500">Terakhir diperbarui: November 2026</p>
+      </div>
+
+      <div class="mt-6 space-y-6 text-xs leading-relaxed text-neutral-700 sm:text-[13px]">
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">1. Penerimaan Ketentuan</h2>
+          <p class="mt-1.5">
+            Dengan mendaftar, mengakses dashboard <code>my.kitakasir.com</code>, atau menggunakan aplikasi Android Kitakasir, Anda menyetujui untuk terikat oleh Syarat &amp; Ketentuan ini. Jika Anda mendaftar atas nama badan usaha, Anda menyatakan berwenang mewakili badan usaha tersebut.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">2. Akun, Peran Staf &amp; Keamanan</h2>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5">
+            <li>Pemilik Usaha (Owner) bertanggung jawab atas kerahasiaan kata sandi, PIN akses kasir, serta pemberian hak akses kepada Manajer, Kasir, dan Staf Dapur.</li>
+            <li>Satu perangkat kasir terikat pada satu cabang/toko aktif demi keamanan data transaksi offline. Gunakan fitur <strong>Lepas Perangkat</strong> sebelum memindahkan perangkat ke toko lain.</li>
+            <li>Anda wajib memberikan informasi usaha yang akurat dan segera memberi tahu kami jika terjadi akses tidak sah pada akun Anda.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">3. Paket Langganan, Kuota &amp; Pembayaran</h2>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5">
+            <li>Kitakasir menyediakan masa percobaan (<em>Free Trial</em>) serta paket berbayar bulanan dan tahunan dalam mata uang Rupiah (IDR).</li>
+            <li>Jumlah cabang aktif dan fitur tertentu (seperti Menu Digital &amp; QR Meja atau program loyalitas) mengikuti kapasitas paket yang sedang aktif.</li>
+            <li>Pembayaran langganan yang telah berhasil diproses bersifat final dan tidak dapat dikembalikan (<em>non-refundable</em>), kecuali ditentukan lain oleh hukum yang berlaku.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">4. Operasional Offline &amp; Sinkronisasi Data</h2>
+          <p class="mt-1.5">
+            Aplikasi Android Kitakasir dirancang <em>offline-first</em> sehingga transaksi tetap dapat dicatat tanpa koneksi internet. Pemilik usaha bertanggung jawab memastikan perangkat terhubung ke internet secara berkala agar data transaksi, shift kas, dan stok tersinkronisasi penuh ke server cloud.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">5. Penggunaan yang Dilarang</h2>
+          <p class="mt-1.5">
+            Anda dilarang menggunakan Kitakasir untuk aktivitas melanggar hukum, mencoba mengakses data toko milik pihak lain, melakukan rekayasa balik (<em>reverse engineering</em>), atau mengganggu stabilitas server dan API layanan.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">6. Batasan Tanggung Jawab &amp; Perubahan</h2>
+          <p class="mt-1.5">
+            Layanan disediakan sebagaimana adanya (<em>as is</em>). Kami berupaya menjaga ketersediaan sistem sebaik mungkin, namun tidak bertanggung jawab atas kerugian tidak langsung akibat gangguan jaringan internet pengguna, kerusakan perangkat keras lokal, atau kehilangan data lokal yang belum disinkronkan. Ketentuan ini dapat diperbarui sewaktu-waktu dan diumumkan melalui halaman ini.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">7. Kontak</h2>
+          <p class="mt-1.5">
+            Pertanyaan mengenai Syarat &amp; Ketentuan dapat dikirimkan ke{' '}
+            <a href="mailto:support@kitakasir.com" class="font-medium text-indigo-600 hover:underline">
+              support@kitakasir.com
+            </a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-neutral-200 bg-white py-8">
+    <div class="mx-auto flex max-w-5xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+      <a href="/"><img src="/kitakasir-primary.png" alt="Kitakasir" class="h-5 w-auto" /></a>
+      <div class="flex flex-wrap items-center gap-5 text-xs text-neutral-600">
+        <a href="/" class="hover:text-neutral-900">Beranda</a>
+        <a href="/panduan" class="hover:text-neutral-900">Panduan</a>
+        <a href="/syarat-ketentuan" class="font-medium text-neutral-900">Syarat &amp; Ketentuan</a>
+        <a href="/privasi" class="hover:text-neutral-900">Privasi &amp; Cookie</a>
+        <a href={APK_DOWNLOAD_URL} class="hover:text-neutral-900">Unduh APK</a>
+      </div>
+    </div>
+  </footer>
+</Layout>

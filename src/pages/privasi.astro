@@ -1,0 +1,116 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const LOGIN_URL = 'https://my.kitakasir.com/login';
+const REGISTER_URL = 'https://my.kitakasir.com/register';
+const APK_DOWNLOAD_URL = 'https://kitakasir.com/api/app/download';
+---
+
+<Layout
+  title="Kebijakan Privasi & Cookie - Kitakasir"
+  description="Kebijakan privasi, pengelolaan data pengguna, dan penggunaan cookie pada layanan Kitakasir."
+>
+  <header class="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <a href="/" class="flex items-center gap-2 focus:outline-none">
+        <img src="/kitakasir-primary.png" alt="Kitakasir" class="h-6 w-auto" />
+      </a>
+      <nav class="hidden items-center gap-6 text-xs font-medium text-neutral-600 md:flex">
+        <a href="/#fitur" class="transition-colors hover:text-neutral-900">Fitur</a>
+        <a href="/#harga" class="transition-colors hover:text-neutral-900">Harga</a>
+        <a href="/panduan" class="transition-colors hover:text-neutral-900">Panduan</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href={LOGIN_URL} class="rounded-md px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-100">
+          Masuk
+        </a>
+        <a href={REGISTER_URL} class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700">
+          Mulai Gratis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-10 sm:py-14">
+    <div class="mx-auto max-w-3xl px-4 sm:px-6">
+      <div class="border-b border-neutral-200 pb-6">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Privasi &amp; Keamanan</p>
+        <h1 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl">
+          Kebijakan Privasi &amp; Cookie
+        </h1>
+        <p class="mt-1.5 text-xs text-neutral-500">Terakhir diperbarui: November 2026</p>
+      </div>
+
+      <div class="mt-6 space-y-6 text-xs leading-relaxed text-neutral-700 sm:text-[13px]">
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">1. Data yang Kami Kumpulkan</h2>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5">
+            <li><strong>Data Akun &amp; Usaha:</strong> Nama, alamat email, nomor WhatsApp, nama outlet, alamat toko, serta daftar staf dan peran akses.</li>
+            <li><strong>Data Operasional POS:</strong> Katalog produk, stok, transaksi penjualan, sesi kas/shift, data pelanggan, poin loyalitas, dan pesanan meja.</li>
+            <li><strong>Data Teknis Perangkat:</strong> Nama perangkat, versi aplikasi Android, token notifikasi push, serta log aktivitas keamanan untuk mencegah penyalahgunaan.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">2. Cara Kami Menggunakan Data</h2>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5">
+            <li>Menyediakan layanan kasir, sinkronisasi cloud antar perangkat, laporan penjualan, dan pemesanan QR mandiri.</li>
+            <li>Mengirimkan email verifikasi akun, kode OTP pemulihan kata sandi, serta notifikasi operasional (pesanan masuk &amp; pengingat langganan).</li>
+            <li>Menjaga keamanan akun, mendeteksi anomali akses, dan meningkatkan kestabilan aplikasi.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">3. Penyimpanan &amp; Keamanan Data</h2>
+          <p class="mt-1.5">
+            Kata sandi disimpan menggunakan enkripsi satu arah (<em>bcrypt hash</em>). Koneksi antara aplikasi, dashboard web, dan server dilindungi enkripsi HTTPS/TLS. Pada perangkat Android, token sesi disimpan di penyimpanan aman perangkat (<em>SecureStore</em>) dan data operasional dipisahkan secara ketat per cabang/toko.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">4. Berbagi Data dengan Pihak Ketiga</h2>
+          <p class="mt-1.5">
+            Kami <strong>tidak pernah menjual</strong> data usaha atau data pelanggan Anda. Data hanya diproses oleh penyedia infrastruktur tepercaya yang diperlukan untuk menjalankan layanan (seperti gateway pembayaran untuk langganan dan layanan pengiriman email transaksional).
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">5. Kebijakan Cookie</h2>
+          <p class="mt-1.5">
+            Dashboard web <code>my.kitakasir.com</code> menggunakan cookie fungsional yang bersifat esensial untuk:
+          </p>
+          <ul class="mt-1.5 list-disc space-y-1 pl-5">
+            <li><strong>Cookie Sesi Login (<code>kasir.sid</code>):</strong> Menjaga Anda tetap masuk secara aman selama mengelola dashboard tanpa harus login berulang kali.</li>
+            <li><strong>Preferensi Tampilan:</strong> Menyimpan pengaturan cabang aktif dan preferensi antarmuka lokal di browser.</li>
+          </ul>
+          <p class="mt-1.5">
+            Halaman landing <code>kitakasir.com</code> tidak memasang cookie pelacakan iklan pihak ketiga. Anda dapat menonaktifkan cookie melalui pengaturan browser, namun menonaktifkan cookie esensial dapat membuat dashboard web tidak dapat diakses.
+          </p>
+        </section>
+
+        <section>
+          <h2 class="text-sm font-bold text-neutral-900">6. Hak Pengguna &amp; Kontak Privasi</h2>
+          <p class="mt-1.5">
+            Anda berhak mengakses, memperbarui, atau meminta penghapusan data akun dan toko Anda kapan saja. Untuk permintaan terkait privasi data, hubungi kami di{' '}
+            <a href="mailto:support@kitakasir.com" class="font-medium text-indigo-600 hover:underline">
+              support@kitakasir.com
+            </a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-neutral-200 bg-white py-8">
+    <div class="mx-auto flex max-w-5xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+      <a href="/"><img src="/kitakasir-primary.png" alt="Kitakasir" class="h-5 w-auto" /></a>
+      <div class="flex flex-wrap items-center gap-5 text-xs text-neutral-600">
+        <a href="/" class="hover:text-neutral-900">Beranda</a>
+        <a href="/panduan" class="hover:text-neutral-900">Panduan</a>
+        <a href="/syarat-ketentuan" class="hover:text-neutral-900">Syarat &amp; Ketentuan</a>
+        <a href="/privasi" class="font-medium text-neutral-900">Privasi &amp; Cookie</a>
+        <a href={APK_DOWNLOAD_URL} class="hover:text-neutral-900">Unduh APK</a>
+      </div>
+    </div>
+  </footer>
+</Layout>

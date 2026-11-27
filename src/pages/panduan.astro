@@ -1,0 +1,322 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const LOGIN_URL = 'https://my.kitakasir.com/login';
+const REGISTER_URL = 'https://my.kitakasir.com/register';
+const APK_DOWNLOAD_URL = 'https://kitakasir.com/api/app/download';
+
+const guideCategories = [
+  { id: 'all', label: 'Semua' },
+  { id: 'mulai', label: 'Memulai' },
+  { id: 'kasir', label: 'Kasir & Shift' },
+  { id: 'produk', label: 'Produk & Stok' },
+  { id: 'qr', label: 'QR Meja & Dapur' },
+  { id: 'cabang', label: 'Multi-Cabang & Staf' },
+  { id: 'sync', label: 'Offline & Update' },
+];
+
+const guides = [
+  {
+    id: 'daftar-aktivasi',
+    category: 'mulai',
+    categoryLabel: 'Memulai',
+    title: 'Cara Daftar Akun & Aktivasi Perangkat Kasir',
+    summary: 'Langkah awal membuat akun usaha dan menghubungkan tablet/HP kasir Android.',
+    steps: [
+      'Daftar akun Owner baru melalui my.kitakasir.com/register atau langsung dari aplikasi Android.',
+      'Verifikasi alamat email Anda menggunakan kode OTP 6 digit yang dikirim ke inbox.',
+      'Unduh dan instal aplikasi Android Kitakasir, lalu masuk pertama kali menggunakan email & kata sandi.',
+      'Atur PIN 6 digit agar pergantian shift dan buka kunci layar selanjutnya cukup memakai PIN.',
+    ],
+  },
+  {
+    id: 'login-pin-staf',
+    category: 'mulai',
+    categoryLabel: 'Memulai',
+    title: 'Perbedaan Login Kredensial vs Login Cepat PIN',
+    summary: 'Pahami kapan memakai email/password dan kapan cukup menggunakan PIN 6 digit.',
+    steps: [
+      'Login Email & Password digunakan saat pertama kali mengaktifkan perangkat toko atau menambahkan akun staf baru ke HP/tablet.',
+      'Setelah perangkat aktif, seluruh staf yang terdaftar di cabang tersebut dapat masuk cepat memakai PIN 6 digit masing-masing.',
+      'Setiap staf memiliki sesi dan profil terpisah, sehingga perubahan profil atau PIN tidak memengaruhi akun Owner.',
+      'Untuk memindahkan perangkat ke bisnis lain, pilih "Lepas Perangkat / Ganti Toko". Tindakan ini menghapus data sementara & daftar PIN di HP (data di server tetap aman), dan otomatis diblokir jika masih ada transaksi offline yang belum tersinkronisasi.',
+    ],
+  },
+  {
+    id: 'buka-tutup-shift',
+    category: 'kasir',
+    categoryLabel: 'Kasir & Shift',
+    title: 'Membuka Shift Kasir, Transaksi & Tutup Kas (Blind Close)',
+    summary: 'Panduan operasional kasir harian dari buka laci hingga rekap akhir shift.',
+    steps: [
+      'Buka tab Kasir (POS) lalu masukkan modal awal laci kas untuk memulai shift.',
+      'Pilih produk, atur varian/catatan bila ada, lalu tekan Bayar untuk menyelesaikan transaksi tunai, QRIS, atau kasbon/piutang.',
+      'Catat kas masuk/keluar operasional (seperti beli es batu atau kembalian) langsung di menu Kas.',
+      'Di akhir shift, tekan Tutup Shift dan hitung uang fisik di laci. Jika mode Blind Close aktif, kasir cukup menginput nominal fisik tanpa melihat angka ekspektasi sistem.',
+    ],
+  },
+  {
+    id: 'printer-struk',
+    category: 'kasir',
+    categoryLabel: 'Kasir & Shift',
+    title: 'Menghubungkan Printer Thermal Bluetooth',
+    summary: 'Setup cetak struk otomatis untuk printer thermal 58mm dan 80mm.',
+    steps: [
+      'Aktifkan Bluetooth di perangkat Android dan lakukan pairing dengan printer thermal Anda di pengaturan Bluetooth HP.',
+      'Buka aplikasi Kitakasir -> Pengaturan -> Printer Struk, lalu pilih perangkat printer yang terdeteksi.',
+      'Lakukan "Tes Cetak" untuk memastikan lebar kertas (58mm/80mm) dan teks struk tercetak rapi.',
+      'Atur catatan kaki struk (seperti ucapan terima kasih atau akun media sosial) di Pengaturan Profil Toko.',
+    ],
+  },
+  {
+    id: 'kelola-produk-stok',
+    category: 'produk',
+    categoryLabel: 'Produk & Stok',
+    title: 'Menambah Produk, Kategori & Quick Inventory',
+    summary: 'Kelola daftar menu, harga modal (HPP), dan penyesuaian stok cepat.',
+    steps: [
+      'Buka menu Inventori di aplikasi atau Dashboard Web my.kitakasir.com untuk membuat kategori dan produk.',
+      'Isi harga jual, harga modal (untuk laporan laba kotor), serta aktifkan pelacakan stok bila diperlukan.',
+      'Gunakan fitur Quick Inventory di dashboard web untuk memperbarui stok banyak barang sekaligus secara cepat.',
+      'Pantau riwayat penambahan, pengurangan, atau barang rusak (waste) pada menu Mutasi Stok.',
+    ],
+  },
+  {
+    id: 'menu-digital-qr',
+    category: 'qr',
+    categoryLabel: 'QR Meja & Dapur',
+    title: 'Mengaktifkan Menu Digital & QR Code Meja',
+    summary: 'Pelanggan memesan langsung dari meja tanpa antre, pesanan otomatis masuk ke kasir.',
+    steps: [
+      'Pastikan daftar meja sudah dibuat pada menu Pengaturan -> Manajemen Meja.',
+      'Masuk ke Pengaturan -> Menu Digital & QR Meja, aktifkan fitur, lalu tentukan Kode Tautan Toko (contoh: kedaiqta).',
+      'Pilih masing-masing meja pada pratinjau QR untuk menyalin tautan atau mencetak QR Code meja tersebut.',
+      'Saat pelanggan memindai QR dan memesan, pesanan langsung muncul di "Pesanan Aktif" kasir dan layar Dapur (KDS) bila diaktifkan.',
+    ],
+  },
+  {
+    id: 'multi-cabang-staf',
+    category: 'cabang',
+    categoryLabel: 'Multi-Cabang & Staf',
+    title: 'Menambah Cabang Baru & Mengatur Hak Akses Staf',
+    summary: 'Kelola banyak outlet dan batasi akses kasir/manajer dari satu akun Owner.',
+    steps: [
+      'Login ke my.kitakasir.com sebagai Owner, buka menu Outlet / Cabang Saya untuk menambahkan cabang baru sesuai kuota paket.',
+      'Buka menu Manajemen Staf untuk mengundang atau membuat akun Manajer, Kasir, Dapur, atau Logistik.',
+      'Atur hak akses spesifik (seperti izin void transaksi, akses laporan, atau edit stok) per peran staf.',
+      'Gunakan mode "Semua Cabang" di aplikasi atau dashboard untuk melihat ringkasan omzet seluruh outlet secara terpusat.',
+    ],
+  },
+  {
+    id: 'offline-dan-update',
+    category: 'sync',
+    categoryLabel: 'Offline & Update',
+    title: 'Mode Offline-First & Pembaruan Aplikasi Otomatis',
+    summary: 'Tetap jualan saat internet mati dan cara memperbarui versi APK Kitakasir.',
+    steps: [
+      'Saat koneksi internet terputus, seluruh transaksi kasir tetap tersimpan aman di database lokal (SQLite) perangkat.',
+      'Begitu internet kembali normal, aplikasi otomatis menyinkronkan antrean transaksi ke server cloud. Anda juga bisa menekan Sinkronisasi Manual di Pengaturan.',
+      'Jika versi aplikasi terbaru tersedia, notifikasi pembaruan akan muncul otomatis di dalam aplikasi untuk diunduh dan dipasang langsung tanpa Play Store.',
+    ],
+  },
+];
+---
+
+<Layout
+  title="Panduan Penggunaan - Kitakasir"
+  description="Panduan ringkas dan mudah dijelajahi untuk memulai, mengoperasikan kasir Android, QR Meja, dan dashboard multi-cabang Kitakasir."
+>
+  <header class="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-14 max-w-5xl items-center justify-between px-4 sm:px-6">
+      <a href="/" class="flex items-center gap-2 focus:outline-none">
+        <img src="/kitakasir-primary.png" alt="Kitakasir" class="h-6 w-auto" />
+      </a>
+      <nav class="hidden items-center gap-6 text-xs font-medium text-neutral-600 md:flex">
+        <a href="/#fitur" class="transition-colors hover:text-neutral-900">Fitur</a>
+        <a href="/#ekosistem" class="transition-colors hover:text-neutral-900">Ekosistem</a>
+        <a href="/#harga" class="transition-colors hover:text-neutral-900">Harga</a>
+        <a href="/panduan" class="font-semibold text-indigo-600">Panduan</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href={LOGIN_URL} class="rounded-md px-3 py-1.5 text-xs font-medium text-neutral-700 hover:bg-neutral-100">
+          Masuk
+        </a>
+        <a href={REGISTER_URL} class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-medium text-white hover:bg-indigo-700">
+          Mulai Gratis
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="py-10 sm:py-14">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6">
+      <!-- Header + Search -->
+      <div class="border-b border-neutral-200 pb-6">
+        <p class="text-[11px] font-semibold uppercase tracking-wider text-indigo-600">Pusat Panduan</p>
+        <h1 class="mt-1 text-2xl font-bold tracking-[-0.02em] text-neutral-900 sm:text-3xl">
+          Panduan Penggunaan Kitakasir
+        </h1>
+        <p class="mt-1.5 max-w-xl text-xs leading-relaxed text-neutral-600 sm:text-sm">
+          Temukan langkah cepat mengatur toko, mengoperasikan kasir Android, hingga mengelola banyak cabang.
+        </p>
+
+        <div class="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div class="relative flex-1">
+            <input
+              id="guide-search"
+              type="search"
+              placeholder="Cari panduan (mis. printer, PIN, QR meja, offline)..."
+              class="w-full rounded-md border border-neutral-300 bg-white px-3.5 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-indigo-600 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <!-- Category Filter Chips -->
+        <div class="mt-3 flex flex-wrap gap-1.5">
+          {guideCategories.map((cat, idx) => (
+            <button
+              type="button"
+              data-category={cat.id}
+              class={`guide-cat-btn cursor-pointer rounded-md border px-2.5 py-1 text-[11px] font-medium transition-colors ${
+                idx === 0
+                  ? 'border-indigo-600 bg-indigo-600 text-white hover:bg-indigo-700 hover:text-white'
+                  : 'border-neutral-200 bg-white text-neutral-600 hover:border-neutral-300 hover:text-neutral-900'
+              }`}
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Guide List -->
+      <div id="guide-list" class="mt-6 space-y-3">
+        {guides.map((g, idx) => (
+          <details
+            open={idx === 0}
+            data-cat={g.category}
+            data-search={`${g.title} ${g.summary} ${g.categoryLabel} ${g.steps.join(' ')}`.toLowerCase()}
+            class="guide-item group rounded-lg border border-neutral-200 bg-white transition-colors hover:border-neutral-300"
+          >
+            <summary class="flex cursor-pointer items-start justify-between gap-4 p-4">
+              <div>
+                <span class="inline-block rounded bg-indigo-50 px-2 py-0.5 text-[10px] font-semibold text-indigo-700">
+                  {g.categoryLabel}
+                </span>
+                <h2 class="mt-1.5 text-sm font-bold text-neutral-900">{g.title}</h2>
+                <p class="mt-0.5 text-xs text-neutral-600">{g.summary}</p>
+              </div>
+              <svg
+                class="faq-chevron mt-1 h-4 w-4 shrink-0 text-neutral-400 transition-transform duration-150"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </summary>
+            <div class="border-t border-neutral-100 px-4 py-3.5">
+              <ol class="space-y-2 text-xs leading-relaxed text-neutral-700">
+                {g.steps.map((step, sIdx) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-neutral-100 font-mono text-[10px] font-bold text-neutral-700">
+                      {sIdx + 1}
+                    </span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </details>
+        ))}
+      </div>
+
+      <p id="guide-empty" class="mt-8 hidden text-center text-xs text-neutral-500">
+        Tidak ada panduan yang cocok dengan pencarian Anda.
+      </p>
+
+      <!-- Support Box -->
+      <div class="mt-8 rounded-lg border border-neutral-200 bg-neutral-50 p-5 text-center">
+        <h3 class="text-sm font-bold text-neutral-900">Masih butuh bantuan?</h3>
+        <p class="mt-1 text-xs text-neutral-600">
+          Tim kami siap membantu kendala setup toko, printer thermal, atau migrasi cabang Anda.
+        </p>
+        <div class="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <a
+            href="mailto:support@kitakasir.com?subject=Bantuan%20Kitakasir"
+            class="rounded-md bg-indigo-600 px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-indigo-700"
+          >
+            Hubungi Support
+          </a>
+          <a
+            href={APK_DOWNLOAD_URL}
+            class="rounded-md border border-neutral-300 bg-white px-3.5 py-1.5 text-xs font-semibold text-neutral-800 hover:bg-neutral-50"
+          >
+            Unduh APK Terbaru
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="border-t border-neutral-200 bg-white py-8">
+    <div class="mx-auto flex max-w-5xl flex-col justify-between gap-4 px-4 sm:flex-row sm:items-center sm:px-6">
+      <a href="/"><img src="/kitakasir-primary.png" alt="Kitakasir" class="h-5 w-auto" /></a>
+      <div class="flex flex-wrap items-center gap-5 text-xs text-neutral-600">
+        <a href="/" class="hover:text-neutral-900">Beranda</a>
+        <a href="/panduan" class="font-medium text-neutral-900">Panduan</a>
+        <a href="/syarat-ketentuan" class="hover:text-neutral-900">Syarat &amp; Ketentuan</a>
+        <a href="/privasi" class="hover:text-neutral-900">Privasi &amp; Cookie</a>
+        <a href={APK_DOWNLOAD_URL} class="hover:text-neutral-900">Unduh APK</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let activeCategory = 'all';
+    const searchInput = document.getElementById('guide-search') as HTMLInputElement | null;
+    const catButtons = document.querySelectorAll<HTMLButtonElement>('.guide-cat-btn');
+    const items = document.querySelectorAll<HTMLDetailsElement>('.guide-item');
+    const emptyState = document.getElementById('guide-empty');
+
+    const filterGuides = () => {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      items.forEach((item) => {
+        const cat = item.dataset.cat || '';
+        const text = item.dataset.search || '';
+        const matchCat = activeCategory === 'all' || cat === activeCategory;
+        const matchSearch = !q || text.includes(q);
+        const show = matchCat && matchSearch;
+        item.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      });
+
+      emptyState?.classList.toggle('hidden', visibleCount > 0);
+    };
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.dataset.category || 'all';
+        catButtons.forEach((b) => {
+          const isSelected = b === btn;
+          b.classList.toggle('border-indigo-600', isSelected);
+          b.classList.toggle('bg-indigo-600', isSelected);
+          b.classList.toggle('text-white', isSelected);
+          b.classList.toggle('hover:bg-indigo-700', isSelected);
+          b.classList.toggle('hover:text-white', isSelected);
+          b.classList.toggle('border-neutral-200', !isSelected);
+          b.classList.toggle('bg-white', !isSelected);
+          b.classList.toggle('text-neutral-600', !isSelected);
+          b.classList.toggle('hover:border-neutral-300', !isSelected);
+          b.classList.toggle('hover:text-neutral-900', !isSelected);
+        });
+        filterGuides();
+      });
+    });
+
+    searchInput?.addEventListener('input', filterGuides);
+  </script>
+</Layout>
